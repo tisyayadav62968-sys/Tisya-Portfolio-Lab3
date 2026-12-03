@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tisya.dev</title>
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: black;
+    color: white;
+    line-height: 1.7;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: left;
+    padding: 18px 8%;
+    background: black;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: rgb(0, 128, 83);
+    
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: rgb(0, 128, 83);
+    text-decoration: none;
+    
+    
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    align-items: end;
+}
+
+nav a {
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+    align-items: right end;
+    text-decoration: none;
+}
+
+nav a:hover,
+a:hover {
+    color: rgb(18, 137, 95);
+}
+
+.hero {
+    min-height: 520px;
+    padding: 90px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: right;
+    gap: 40px;
+    background: black;
+}
+
+.hero-content {
+    max-width: 620px;
+}
+
+.welcome {
+    color: rgb(0, 128, 83);
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    line-height: 1.2;
+    margin: 18px 0;
+}
+
+.hero h1 span {
+    color: rgb(0, 128, 83);
+}
+
+.hero-content > p:not(.welcome) {
+    color: white;
+    margin-bottom: 28px;
+}
+
+.btn {
+    display: inline-block;
+    background: rgb(0, 128, 83);
+    color: black;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 15px;
+    margin: 5px 5px 5px 0;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: white;
+    color: black;
+    transform: translateY(-3px);
+}
+
+.secondary {
+    background: black;
+    color: white;
+    border: 1px solid gray;
+}
+
+.hero-card {
+    text-align: center;
+    background: grey;
+    padding: 40px;
+    border-radius: 20px;
+    min-width: 240px;
+    box-shadow: 0 10px 35px rgba(50,60,120,0.1);
+}
+
+.avatar {
+    font-size: 75px;
+    margin-bottom: 10px;
+    
+}
+
+.intro,
+.section {
+    padding: 75px 10%;
+    text-align: center;
+}
+
+h2 {
+    font-size: 32px;
+    margin-bottom: 8px;
+    background-color: whitesmoke;
+    color: black;
+}
+
+.subtitle {
+    color: grey;
+    margin-bottom: 35px;
+}
+
+.intro-grid,
+.skills-grid,
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 35px;
+}
+
+.card {
+    background: white;
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    transition: 0.3s;
+    text-align: left;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.09);
+}
+
+.intro .card {
+    text-align: center;
+}
+
+.emoji {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: gray;
+    font-size: 14px;
+}
+
+.card a {
+    display: inline-block;
+    margin-top: 15px;
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.about-box {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 25px;
+    text-align: left;
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    margin-top: 35px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.about-box h3 {
+    margin-bottom: 15px;
+    color: #5265d8;
+}
+
+.about-box p {
+    color: #758096;
+    margin-bottom: 10px;
+}
+.skill h3 {
+    color: black;
+}
+.skills-grid {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.skill {
+    text-align: left;
+}
+
+.progress {
+    height: 9px;
+    background: #e9ebf5;
+    border-radius: 20px;
+    margin-top: 12px;
+    overflow: hidden;
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    background: #5265d8;
+    border-radius: 20px;
+}
+
+.note {
+    color: #929aaa;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+.projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.project small {
+    color: rgb(9, 103, 9);
+    background-color: aquamarine;
+    font-weight: bold;
+}
+.project h3 {
+    color: black;
+}
+
+.project span {
+    display: inline-block;
+    background: rgb(154, 180, 213);
+    color: rgb(86, 86, 217);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin: 12px 5px 0 0;
+}
+
+.achievements {
+    max-width: 750px;
+    margin: auto;
+    text-align: left;
+}
+
+.achievement {
+    background: white;
+    padding: 22px 28px;
+    border-left: black;
+    border-radius: 8px;
+    margin: 18px 0;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.04);
+}
+.achievement h3 {
+    color: black;
+}
+
+.achievement p {
+    color: #758096;
+}
+
+.achievement small {
+    color: #5265d8;
+    font-weight: bold;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 45px;
+    text-align: left;
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+}
+
+.contact-grid h3 {
+    margin-bottom: 18px;
+}
+
+.contact-grid p {
+    color: rgb(110, 94, 94);
+    margin-bottom: 14px;
+}
+
+form label {
+    display: block;
+    font-weight: bold;
+    margin: 12px 0 5px;
+}
+
+form input,
+form textarea {
+    width: 100%;
+    padding: 12px;
+    border: white;
+    border-radius: 7px;
+    font: inherit;
+    outline: none;
+}
+
+form input:focus,
+form textarea:focus {
+    border-color: rgb(85, 160, 160);
+}
+
+form textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    background: rgb(59, 59, 124);
+    color: white;
+}
+
+footer p {
+    color: wheat;
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+footer a {
+    color: rgb(38, 146, 106);
+    text-decoration: none;
+}
+
+/* Mobile responsive design */
+
+@media (max-width: 900px) {
+    .navbar {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .intro-grid,
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-box {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .intro,
+    .section {
+        padding: 55px 6%;
+    }
+
+    .intro-grid,
+    .skills-grid,
+    .projects-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-grid {
+        padding: 22px;
+    }
+
+    .navbar {
+        padding: 15px 5%;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+}
+/* LAB 3 IMPROVEMENTS */
+
+/* Flexbox Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+/* Responsive Hero Heading */
+.hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+/* Animated Text */
+.hero h1 span {
+    animation: colorChange 3s infinite alternate;
+}
+
+/* Animation */
+@keyframes colorChange {
+    from {
+        color: rgb(0, 128, 83);
+    }
+    to {
+        color: cyan;
+    }
+}
+
+/* Grid Layout */
+.intro-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+/* Smooth Hover Effects */
+a, button, .card {
+    transition: all 0.3s ease;
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .intro-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+}
+    </style>
+</head>
+<body>
+    <header class="navbar">
+    <a href="#home" class="logo">Tisya.dev</a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section id="home" class="hero">
+    <div class="hero-content">
+        <p class="welcome">HELLO, WORLD! 👋</p>
+        <h1>I'm Tisya,<br>
+            <span>a Student Developer.</span>
+        </h1>
+        <p>
+            I love coding, designing websites, exploring
+            technology, and turning creative ideas into real projects.
+        </p>
+
+        <a href="#projects" class="btn">View My Projects ↗️</a>
+        <a href="#about" class="btn secondary">About Me</a>
+    </div>
+
+    <div class="hero-card">
+        <div class="avatar">👨‍💻</div>
+        <h3>Future Coder</h3>
+        <p>Learning • Creating • Growing ✨</p>
+    </div>
+</section>
+
+<section id="about" class="intro">
+    <h2>Welcome to My Portfolio</h2>
+    <p>Here's a little look at what I learn and create.</p>
+
+    <div class="intro-grid">
+        <div class="card">
+            <div class="emoji">🎓</div>
+            <h3>My Story</h3>
+            <p>Discover my interests, education, and goals.</p>
+            <a href="#about">Know Me →</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">💻</div>
+            <h3>My Work</h3>
+            <p>Explore websites and creative projects.</p>
+            <a href="#projects">Explore →</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🏆</div>
+            <h3>My Achievements</h3>
+            <p>See my learning milestones and accomplishments.</p>
+            <a href="#achievements">View More →</a>
+        </div>
+    </div>
+</section>
+
+<section id="about" class="section">
+    <h2>About Me 👋</h2>
+    <p class="subtitle">Get to know the person behind the projects.</p>
+
+    <div class="about-box">
+        <div>
+            <h3>My Story</h3>
+            <p>
+                Hi! I'm Tisya, a curious student who loves
+                discovering how technology works. I enjoy
+                learning programming, developing websites,
+                and exploring Artificial Intelligence and Machine Learning.
+            </p>
+            <p>
+                I believe every mistake is an opportunity to learn.
+                My goal is to use creativity and technology
+                to solve real-world problems.
+            </p>
+        </div>
+
+        <div>
+            <h3>My Hobbies</h3>
+            <p>📚 Learning new things</p>
+            <p>🎨 Designing and creativity</p>
+            <p>💻 Coding websites</p>
+            <p>⚽ Playing outdoor games</p>
+        </div>
+
+        <div>
+            <h3>Quick Facts</h3>
+            <p>🎓 Interest: Computer Science</p>
+            <p>📍 City: Gurugram</p>
+            <p>💡 Field: AI & ML</p>
+            <p>🚀 Dream: Become an AI Engineer</p>
+            <p>🌱 Currently: Learning Web Development</p>
+        </div>
+    </div>
+</section>
+
+<section id="skills" class="section">
+    <h2>My Skills 🚀</h2>
+    <p class="subtitle">Skills I'm learning and practising every day.</p>
+
+    <div class="skills-grid">
+        <div class="card skill">
+            <div class="emoji">🌐</div>
+            <h3>HTML</h3>
+            <p>Building the structure of websites.</p>
+            <p>Learning 85%</p>
+            <div class="progress"><span style="width:85%"></span></div>
+        </div>
+
+        <div class="card skill">
+            <div class="emoji">🎨</div>
+            <h3>CSS</h3>
+            <p>Adding colours, layouts and visual effects.</p>
+            <p>Practising 65%</p>
+            <div class="progress"><span style="width:65%"></span></div>
+        </div>
+
+        <div class="card skill">
+            <div class="emoji">📐</div>
+            <h3>JavaScript</h3>
+            <p>Making websites interactive.</p>
+            <p>Learning 45%</p>
+            <div class="progress"><span style="width:45%"></span></div>
+        </div>
+
+        <div class="card skill">
+            <div class="emoji">🧠</div>
+            <h3>Python</h3>
+            <p>Learning programming and problem solving.</p>
+            <p>Practising 70%</p>
+            <div class="progress"><span style="width:70%"></span></div>
+        </div>
+    </div>
+    <p class="note">Note: Skill percentages are illustrative values. Update them as you learn.</p>
+</section>
+
+<section id="projects" class="section">
+    <h2>My Projects 💻</h2>
+    <p class="subtitle">Every project is a new opportunity to learn.</p>
+
+    <div class="projects-grid">
+        <div class="card project">
+            <div class="emoji">🌐</div>
+            <small>PROJECT 01</small>
+            <h3>Personal Website</h3>
+            <p>A personal website to introduce myself and display my work.</p>
+            <span>HTML</span><span>CSS</span>
+        </div>
+
+        <div class="card project">
+            <div class="emoji">🎮</div>
+            <small>PROJECT 02</small>
+            <h3>Fun Quiz</h3>
+            <p>A quiz concept with science, technology and general knowledge questions.</p>
+            <span>Design</span><span>Logic</span>
+        </div>
+
+        <div class="card project">
+            <div class="emoji">🌱</div>
+            <small>PROJECT 03</small>
+            <h3>Go Green</h3>
+            <p>A website sharing ideas to help protect the environment.</p>
+            <span>HTML</span><span>Flexbox</span>
+        </div>
+
+        <div class="card project">
+            <div class="emoji">💰</div>
+            <small>PROJECT 04</small>
+            <h3>My Budget Planner</h3>
+            <p>A design concept to help students understand budgeting.</p>
+            <span>UI Design</span><span>CSS</span>
+        </div>
+    </div>
+</section>
+
+<section id="achievements" class="section">
+    <h2>Achievements 🏆</h2>
+    <p class="subtitle">Celebrating the progress I make along the way.</p>
+
+    <div class="achievements">
+        <div class="achievement">
+            <h3>🌐 Built My First Website</h3>
+            <p>Created my first webpage using HTML and basic CSS.</p>
+            <small>Milestone 01</small>
+        </div>
+
+        <div class="achievement">
+            <h3>💻 Completed Coding Challenges</h3>
+            <p>Practised logical thinking by solving beginner problems.</p>
+            <small>Milestone 02</small>
+        </div>
+
+        <div class="achievement">
+            <h3>🎨 Designed My Own Portfolio</h3>
+            <p>Learned to arrange content using CSS layouts.</p>
+            <small>Milestone 03</small>
+        </div>
+
+        <div class="achievement">
+            <h3>🚀 My Next Goal</h3>
+            <p>Build a useful website that solves a real-world problem.</p>
+            <small>Coming Soon</small>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="section contact">
+    <h2>Let's Connect! ✉️</h2>
+    <p class="subtitle">Have an idea or want to talk about technology? Say hello!</p>
+
+    <div class="contact-grid">
+        <div>
+            <h3>Get in Touch</h3>
+            <p>📧 Add your email address</p>
+            <p>📍 Gurugram, Haryana</p>
+            <p>💡 Open to creative project ideas</p>
+            <p>I enjoy meeting people who love learning,
+            building and sharing ideas.</p>
+        </div>
+
+        <form id="contactForm">
+            <h3>Send a Message</h3>
+
+            <label for="name">Your Name</label>
+            <input type="text" id="name" placeholder="Enter your name" required>
+
+            <label for="email">Your Email</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+
+            <label for="message">Your Message</label>
+            <textarea id="message" placeholder="Write your message..." required></textarea>
+
+            <button type="submit" class="btn">Send Message ✉️</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <h3>Tisya.dev</h3>
+    <p>Turning ideas into reality.</p>
+    <p>Made with ❤️ using HTML, CSS & JavaScript | © 2026</p>
+    <a href="#home">Back to Top ↑</a>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
